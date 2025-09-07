@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "setup", "type": "shell", "command": "make setup" },
+    { "label": "db", "type": "shell", "command": "make db" },
+    { "label": "seed", "type": "shell", "command": "make seed" },
+    { "label": "train", "type": "shell", "command": "make train" },
+    { "label": "serve", "type": "shell", "command": "make serve", "isBackground": true,
+      "problemMatcher": { "owner": "custom", "pattern": [{ "regexp": "." }], "background": { "activeOnStart": true, "beginsPattern": "Uvicorn running", "endsPattern": "Application startup complete" } }
+    },
+    { "label": "lint", "type": "shell", "command": "make lint" },
+    { "label": "test", "type": "shell", "command": "make test" }
+  ]
+}

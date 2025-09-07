@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API (Uvicorn, dev)",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.api.app:app", "--reload", "--port", "8000"],
+      "env": {
+        "APP_ENV": "dev",
+        "DB_URL": "sqlite:///./data/app.db",
+        "MODEL_PATH": "models/email_priority_v1.pkl"
+      },
+      "jinja": true,
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Train baseline (v1)",
+      "type": "python",
+      "request": "launch",
+      "module": "app.ml.train_baseline",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Pytest (debug current file)",
+      "type": "python",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-q", "${file}"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
